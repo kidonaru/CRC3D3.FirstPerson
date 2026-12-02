@@ -18,3 +18,5 @@ $VersionFiles = @(
 $RootFiles = @('README.md')
 # zip に必ず入っているべきファイル (プラグインフォルダからの相対パス。DLL は常に確かめるので書かない)
 $RequiredPaths = @()
+# Release Note から張るドキュメントサイトのページ
+$DocsUrl = 'https://kidonaru.github.io/CRC3D3.Docs/plugins/first-person'
