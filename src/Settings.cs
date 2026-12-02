@@ -32,7 +32,7 @@ namespace CRC3D3.FirstPerson
 
         public Settings(ConfigFile config)
         {
-            AdvEnabled = config.Bind("General", "AdvEnabled", true, "ADV で主人公の目線にします。");
+            AdvEnabled = config.Bind("General", "AdvEnabled", false, "ADV で主人公の目線にします。");
             RomanceEnabled = config.Bind("General", "RomanceEnabled", true,
                 "ロマンスモードで主人公の目線にします。ロマンスモードの間は AdvEnabled ではなくこちらに従います。");
             ResetLookKey = config.Bind("General", "ResetLookKey", new KeyboardShortcut(KeyCode.V), "見回し量をリセットするキー。");
@@ -42,8 +42,8 @@ namespace CRC3D3.FirstPerson
                 new ConfigDescription("目の位置から前後へのずらし量（m）。", new AcceptableValueRange<float>(-0.5f, 0.5f)));
             OffsetUp = config.Bind("Camera", "OffsetUp", 0f,
                 new ConfigDescription("目の位置から上下へのずらし量（m）。", new AcceptableValueRange<float>(-0.5f, 0.5f)));
-            FollowHeadRotation = config.Bind("Camera", "FollowHeadRotation", true, "ADV で、主人公の頭の向きに追従します。ロマンスモードの間は RomanceFollowHeadRotation に従います。");
-            RomanceFollowHeadRotation = config.Bind("Camera", "RomanceFollowHeadRotation", true,
+            FollowHeadRotation = config.Bind("Camera", "FollowHeadRotation", false, "ADV で、主人公の頭の向きに追従します。ロマンスモードの間は RomanceFollowHeadRotation に従います。");
+            RomanceFollowHeadRotation = config.Bind("Camera", "RomanceFollowHeadRotation", false,
                 "ロマンスモードで、主人公の頭の向きに追従します。");
             FollowSmoothTime = config.Bind("Camera", "FollowSmoothTime", 0.2f,
                 new ConfigDescription("頭の向きへの追従のなめらかさ（秒）。0 で即時に追従します。", new AcceptableValueRange<float>(0f, 2f)));

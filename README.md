@@ -47,7 +47,7 @@ ADV の一人称の間は、ゲームの右ドラッグでのカメラ回転と�
 
 ## ウィンドウ
 
-Alt+T で設定ウィンドウを開閉します。「全体」タブの「ADV で有効にする」「フィールドで有効にする」で、それぞれの一人称を ON / OFF します。どちらも既定は ON で、状態は cfg に保存され、次回起動時も引き継ぎます。
+Alt+T で設定ウィンドウを開閉します。「全体」タブの「ADV で有効にする」「フィールドで有効にする」で、それぞれの一人称を ON / OFF します。既定は ADV が OFF、フィールドが ON で、状態は cfg に保存され、次回起動時も引き継ぎます。
 
 「全体」「カメラ」「見回し」「フィールド」の各タブで設定を変えると、すぐに反映されます。キーは入力欄を書き換えて「適用」を押します。ウィンドウの位置・大きさ・倍率も保存されます。
 
@@ -86,15 +86,15 @@ ADV:
 
 | セクション | キー | 既定 | 内容 |
 |---|---|---|---|
-| General | AdvEnabled | true | ADV で主人公の目線にする（ウィンドウの「ADV で有効にする」） |
+| General | AdvEnabled | false | ADV で主人公の目線にする（ウィンドウの「ADV で有効にする」） |
 | General | RomanceEnabled | true | ロマンスモードで主人公の目線にする（ウィンドウの「ロマンスモードで有効にする」）。ロマンスモードの間は AdvEnabled ではなくこちらに従う |
 | General | FieldEnabled | true | フィールドで主人公の目線にする（ウィンドウの「フィールドで有効にする」） |
 | General | ResetLookKey | V | 見回しと拡大・縮小を元に戻すキー |
 | Camera | FieldOfView | 35 | ADV で主人公の目線にしたときの視野角（度、20〜120。フィールドの通常のカメラと同じ値） |
 | Camera | OffsetForward | 0 | 目の位置から前後へのずらし量（m、-0.5〜0.5） |
 | Camera | OffsetUp | 0 | 目の位置から上下へのずらし量（m、-0.5〜0.5） |
-| Camera | FollowHeadRotation | true | ADV で主人公の頭の向きに追従する。false にすると、一人称に入った時点・場面転換・カメラのカットの時点の向き（その後 FollowOffSettleTime の間は取り直す）のまま。ロマンスモードの間は RomanceFollowHeadRotation に従う |
-| Camera | RomanceFollowHeadRotation | true | ロマンスモードで主人公の頭の向きに追従する（ほかは FollowHeadRotation と同じ） |
+| Camera | FollowHeadRotation | false | ADV で主人公の頭の向きに追従する。false にすると、一人称に入った時点・場面転換・カメラのカットの時点の向き（その後 FollowOffSettleTime の間は取り直す）のまま。ロマンスモードの間は RomanceFollowHeadRotation に従う |
+| Camera | RomanceFollowHeadRotation | false | ロマンスモードで主人公の頭の向きに追従する（ほかは FollowHeadRotation と同じ） |
 | Camera | FollowSmoothTime | 0.2 | 頭の向きへの追従のなめらかさ（秒、0〜2。0 で即時） |
 | Camera | FollowOffSettleTime | 1 | 追従しない間、一人称に入った直後・場面転換・カメラのカットのあと頭の向きを取り直し続ける時間（秒、0〜5）。姿勢が付く前の仮の向きで固定されるのを防ぐ |
 | Camera | StabilizeAngle | 4 | 頭の向きの小さな揺れを無視する幅（度、0〜20。0 で揺れもそのまま追う） |
