@@ -11,7 +11,7 @@ namespace CRC3D3.FirstPerson.Tests
             var expected = new[]
             {
                 ("General", "AdvEnabled"), ("General", "RomanceEnabled"), ("General", "FieldEnabled"),
-                ("General", "ResetLookKey"),
+                ("General", "ToggleFirstPersonKey"), ("General", "ResetLookKey"),
                 ("Window", "ToggleKey"), ("Window", "UIScale"),
                 ("Camera", "FieldOfView"), ("Camera", "OffsetForward"),
                 ("Camera", "OffsetUp"), ("Camera", "FollowHeadRotation"),
@@ -41,7 +41,7 @@ namespace CRC3D3.FirstPerson.Tests
                 SettingsLayout.Tabs.Select(tab => tab.Title));
             Assert.Equal(new[] { "General", "Camera", "Look", "Field" },
                 SettingsLayout.Tabs.Select(tab => tab.Section));
-            Assert.Equal(new[] { 6, 13, 4, 3 },
+            Assert.Equal(new[] { 7, 13, 4, 3 },
                 SettingsLayout.Tabs.Select(tab => tab.Rows.Count));
             Assert.All(SettingsLayout.Tabs, tab =>
                 Assert.All(tab.Rows.Where(row => row.Section != "Window"),
@@ -63,6 +63,7 @@ namespace CRC3D3.FirstPerson.Tests
         [InlineData("General", "AdvEnabled", true)]
         [InlineData("General", "RomanceEnabled", true)]
         [InlineData("General", "FieldEnabled", true)]
+        [InlineData("General", "ToggleFirstPersonKey", true)]
         [InlineData("General", "ResetLookKey", true)]
         [InlineData("Window", "ToggleKey", true)]
         [InlineData("Window", "UIScale", true)]

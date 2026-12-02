@@ -11,6 +11,7 @@ namespace CRC3D3.FirstPerson
                 new Row("General", "AdvEnabled", "ADV で有効にする"),
                 new Row("General", "RomanceEnabled", "ロマンスモードで有効にする"),
                 new Row("General", "FieldEnabled", "フィールドで有効にする"),
+                new Row("General", "ToggleFirstPersonKey", "一人称の切り替えキー"),
                 new Row("General", "ResetLookKey", "見回しのリセットキー"),
                 new Row("Window", "ToggleKey", "開閉キー"),
                 new Row("Window", "UIScale", "UI の倍率")),
@@ -42,7 +43,7 @@ namespace CRC3D3.FirstPerson
         public static bool IsKeptOnReset(Row row)
         {
             return row.Section == "Window" ||
-                (row.Section == "General" && (row.Key == "AdvEnabled" || row.Key == "RomanceEnabled" || row.Key == "FieldEnabled" || row.Key == "ResetLookKey"));
+                (row.Section == "General" && (row.Key == "AdvEnabled" || row.Key == "RomanceEnabled" || row.Key == "FieldEnabled" || row.Key == "ToggleFirstPersonKey" || row.Key == "ResetLookKey"));
         }
     }
 

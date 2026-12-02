@@ -155,7 +155,10 @@ namespace CRC3D3.FirstPerson
 
         private void UpdateFirstPerson()
         {
-            if (!(IsWindowShown && GUIUtility.keyboardControl != 0) && Settings.ResetLookKey.Value.IsDown())
+            var typing = IsWindowShown && GUIUtility.keyboardControl != 0;
+            if (!typing && Settings.ToggleFirstPersonKey.Value.IsDown())
+                ToggleFirstPerson();
+            if (!typing && Settings.ResetLookKey.Value.IsDown())
             {
                 Controller.ResetLook();
                 Field.ResetZoom();
@@ -163,6 +166,28 @@ namespace CRC3D3.FirstPerson
             // ADV の Tick の後に回す案は採らない。同じフレームで ADV 側がフィールドの一人称をゲームの一人称と見て止まる
             Field.Tick();
             Controller.Tick();
+        }
+
+        private static void ToggleFirstPerson()
+        {
+            var controller = CrcMove.Controller.PlayerMoveController.Instance;
+            var target = ActivationRule.DecideToggleTarget(TargetFinder.IsAdvRunning(),
+                TargetFinder.IsRomanceModeActive(), controller != null && controller.maid != null);
+            switch (target)
+            {
+                case ToggleTarget.Adv:
+                    Settings.AdvEnabled.Value = !Settings.AdvEnabled.Value;
+                    break;
+                case ToggleTarget.Romance:
+                    Settings.RomanceEnabled.Value = !Settings.RomanceEnabled.Value;
+                    break;
+                case ToggleTarget.Field:
+                    Settings.FieldEnabled.Value = !Settings.FieldEnabled.Value;
+                    break;
+                default:
+                    Log.LogInfo("一人称を切り替えられる場面ではないため、切り替えキーを無視しました");
+                    break;
+            }
         }
 
         private void CloseSettingsWindow()

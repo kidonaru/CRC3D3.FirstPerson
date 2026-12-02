@@ -38,4 +38,15 @@ public class ActivationRuleTests
     [InlineData(2f,      0.6f,   10f, true)]    // 原点とみなす範囲の外
     public void IsManInScene(float distanceToCamera, float horizontalDistanceFromOrigin, float maxDistance, bool expected)
         => Assert.Equal(expected, ActivationRule.IsManInScene(distanceToCamera, horizontalDistanceFromOrigin, maxDistance));
+
+    [Theory]
+    //          adv    romance player
+    [InlineData(true,  false,  false, ToggleTarget.Adv)]
+    [InlineData(true,  false,  true,  ToggleTarget.Adv)]       // フィールドの会話中も ADV を切り替える
+    [InlineData(true,  true,   true,  ToggleTarget.Romance)]
+    [InlineData(false, false,  true,  ToggleTarget.Field)]
+    [InlineData(false, true,   true,  ToggleTarget.Field)]     // ADV 外に残ったロマンスの状態は見ない
+    [InlineData(false, false,  false, ToggleTarget.None)]      // タイトルなど
+    public void DecideToggleTarget(bool adv, bool romance, bool player, ToggleTarget expected)
+        => Assert.Equal(expected, ActivationRule.DecideToggleTarget(adv, romance, player));
 }

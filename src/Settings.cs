@@ -7,6 +7,7 @@ namespace CRC3D3.FirstPerson
     {
         public readonly ConfigEntry<bool> AdvEnabled;
         public readonly ConfigEntry<bool> RomanceEnabled;
+        public readonly ConfigEntry<KeyboardShortcut> ToggleFirstPersonKey;
         public readonly ConfigEntry<KeyboardShortcut> ResetLookKey;
         public readonly ConfigEntry<float> FieldOfView;
         public readonly ConfigEntry<float> OffsetForward;
@@ -35,6 +36,8 @@ namespace CRC3D3.FirstPerson
             AdvEnabled = config.Bind("General", "AdvEnabled", false, "ADV で主人公の目線にします。");
             RomanceEnabled = config.Bind("General", "RomanceEnabled", true,
                 "ロマンスモードで主人公の目線にします。ロマンスモードの間は AdvEnabled ではなくこちらに従います。");
+            ToggleFirstPersonKey = config.Bind("General", "ToggleFirstPersonKey", new KeyboardShortcut(KeyCode.F8),
+                "いまの場面の一人称の ON / OFF を切り替えるキー。ADV では AdvEnabled、ロマンスモードでは RomanceEnabled、フィールドでは FieldEnabled を切り替えます。");
             ResetLookKey = config.Bind("General", "ResetLookKey", new KeyboardShortcut(KeyCode.V), "見回し量をリセットするキー。");
             FieldOfView = config.Bind("Camera", "FieldOfView", 35f,
                 new ConfigDescription("一人称中の視野角（度）。", new AcceptableValueRange<float>(20f, 120f)));

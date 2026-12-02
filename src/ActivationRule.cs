@@ -7,6 +7,14 @@ public enum ViewMode
     LookOnly
 }
 
+public enum ToggleTarget
+{
+    None,
+    Adv,
+    Romance,
+    Field
+}
+
 public static class ActivationRule
 {
     /// <summary>目がワールド原点の真上に置かれているとみなす水平距離（m）。</summary>
@@ -25,6 +33,17 @@ public static class ActivationRule
     public static bool IsEnabled(bool advEnabled, bool romanceEnabled, bool romanceMode)
     {
         return romanceMode ? romanceEnabled : advEnabled;
+    }
+
+    /// <summary>
+    /// 切り替えキーで ON / OFF する設定を、いまの場面から選ぶ。ADV 中はロマンスモードかどうかで分け、
+    /// ADV 外でフィールドの主人公がいればフィールド、どちらでもなければ None。
+    /// </summary>
+    public static ToggleTarget DecideToggleTarget(bool advRunning, bool romanceMode, bool hasFieldPlayer)
+    {
+        if (advRunning)
+            return romanceMode ? ToggleTarget.Romance : ToggleTarget.Adv;
+        return hasFieldPlayer ? ToggleTarget.Field : ToggleTarget.None;
     }
 
     /// <summary>現在のフレームで適用する目線を返す。主人公がいる場合は ManEyes を優先する。撮影モード中は None。</summary>
