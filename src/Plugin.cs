@@ -83,6 +83,7 @@ namespace CRC3D3.FirstPerson
             _harmony.PatchAll(typeof(EnterAdvModePatch));
             _harmony.PatchAll(typeof(CameraStateCapturePatch));
             _harmony.PatchAll(typeof(InteractPromptPatch));
+            _harmony.PatchAll(typeof(OcclusionCameraPatch));
             // 閉じている間は判定を呼ばない案は採らない。閉じている間のボタンの解放を押下の追跡が見ず、開き直した後に窓の外で始めた押下まで遮断する
             ShouldBlockMouse = () => _windowManager?.ShouldBlockMouse(IsWindowShown) ?? false;
             GameInputGuard.Install(() => _toggleKey, () => ShouldBlockMouse(),

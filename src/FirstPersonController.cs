@@ -45,15 +45,14 @@ namespace CRC3D3.FirstPerson
         public ViewMode Mode { get; private set; }
         public bool IsActive => Mode != ViewMode.None;
 
-        /// <summary>直近の描画で適用した位置。現在のフレームで未適用なら null。</summary>
-        public Vector3? LastAppliedPosition { get; private set; }
+        /// <summary>直近の描画でメインカメラへ入れた姿勢。一人称で描いていない間は null。</summary>
+        public CameraPose? RenderedPose { get; private set; }
 
         public void Tick()
         {
             try
             {
                 RestoreCamera();
-                LastAppliedPosition = null;
                 var man = TargetFinder.FindTarget(_settings.MaxManDistance.Value);
                 var romance = TargetFinder.IsRomanceModeActive();
                 var mode = ActivationRule.Decide(
@@ -65,6 +64,7 @@ namespace CRC3D3.FirstPerson
                 _man = man;
                 if (reenter)
                 {
+                    RenderedPose = null;
                     ResetLook();
                     _hasPreviousPose = false;
                     _yawVelocity = 0f;
@@ -183,6 +183,7 @@ namespace CRC3D3.FirstPerson
                 {
                     // 差し替えだけやめて頭はそのままにする案は採らない。次の Tick までの描画に頭の影設定が残る
                     _headHider.Restore();
+                    RenderedPose = null;
                     return;
                 }
 
@@ -226,7 +227,7 @@ namespace CRC3D3.FirstPerson
                         camera.fieldOfView = LookAngles.ComposeFov(_savedFieldOfView, _look);
                 }
 
-                LastAppliedPosition = camera.transform.position;
+                RenderedPose = CameraPose.Capture(camera);
             }
             catch (Exception exception)
             {
@@ -277,7 +278,7 @@ namespace CRC3D3.FirstPerson
             finally
             {
                 Mode = ViewMode.None;
-                LastAppliedPosition = null;
+                RenderedPose = null;
                 _man = null;
                 _hasPreviousPose = false;
                 _headHider.Restore();
