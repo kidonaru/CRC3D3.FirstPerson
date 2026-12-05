@@ -233,6 +233,20 @@ namespace CRC3D3.FirstPerson
         }
     }
 
+    /// <summary>
+    /// エレベーターの到着などでゲームが TPS のカメラを作り直したら、同じフレームのうちに一人称を開き直す。
+    /// CameraSetup は一人称の最中でも軌道カメラを動かし、FPSCamera と位置を取り合わせる。
+    /// </summary>
+    [HarmonyPatch(typeof(PlayerMoveController), nameof(PlayerMoveController.CameraSetup))]
+    internal static class CameraSetupPatch
+    {
+        private static void Postfix()
+        {
+            if (Plugin.IsRunning)
+                Plugin.Field?.Sync();
+        }
+    }
+
     /// <summary>セーブのロードでキャラが作り直される前に、フィールドの一人称を解く。</summary>
     [HarmonyPatch(typeof(GameSaveManager), nameof(GameSaveManager.LoadFromVirtualDirectory))]
     internal static class LoadSavePatch

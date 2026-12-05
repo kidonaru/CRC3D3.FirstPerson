@@ -29,6 +29,9 @@ namespace CRC3D3.FirstPerson
         internal static FirstPersonController Controller;
         internal static FieldFirstPerson Field;
 
+        /// <summary>プラグインが有効で、毎フレームの Tick が回っているか。OnDisable の後もパッチは残るので、パッチから一人称を開くときに見る。</summary>
+        internal static bool IsRunning { get; private set; }
+
         private Harmony _harmony;
         private bool _callbacksRegistered;
         private WindowSettings _windowSettings;
@@ -82,6 +85,7 @@ namespace CRC3D3.FirstPerson
             _harmony.PatchAll(typeof(FpsCameraUpdatePatch));
             _harmony.PatchAll(typeof(EnterAdvModePatch));
             _harmony.PatchAll(typeof(CameraStateCapturePatch));
+            _harmony.PatchAll(typeof(CameraSetupPatch));
             _harmony.PatchAll(typeof(InteractPromptPatch));
             _harmony.PatchAll(typeof(OcclusionCameraPatch));
             // 閉じている間は判定を呼ばない案は採らない。閉じている間のボタンの解放を押下の追跡が見ず、開き直した後に窓の外で始めた押下まで遮断する
@@ -111,6 +115,7 @@ namespace CRC3D3.FirstPerson
 
         private void OnEnable()
         {
+            IsRunning = true;
             if (_callbacksRegistered)
                 return;
             RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
@@ -205,6 +210,7 @@ namespace CRC3D3.FirstPerson
 
         private void OnDisable()
         {
+            IsRunning = false;
             CloseSettingsWindow();
             RemoveCallbacks();
             Field?.Shutdown();

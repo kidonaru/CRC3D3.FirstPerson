@@ -39,41 +39,66 @@ namespace CRC3D3.FirstPerson
         {
             try
             {
-                if (_camera != null && !OwnsFps)
-                    Release();
-
-                var controller = PlayerMoveController.Instance;
-                var player = controller != null ? controller.maid : null;
-                var owns = OwnsFps;
-                var active = FieldRule.ShouldBeActive(
-                    fieldEnabled: _settings.FieldEnabled.Value,
-                    hasPlayer: player != null,
-                    advRunning: IsAdvRunning(),
-                    loading: IsLoading(),
-                    photoMode: TargetFinder.IsPhotoModeActive(),
-                    otherFpsActive: IsOtherFpsActive(owns),
-                    gameUiOpen: IsGameUiOpen(),
-                    ownsFps: owns,
-                    isFieldCameraMode: controller != null && controller.IsFieldCameraMode);
-
-                if (owns)
-                {
-                    if (!active || player != _maid ||
-                        controller.GetCurrentCameraMode() != PlayerMoveController.CameraMode.FPS)
-                        Stop();
-                }
-                else if (active)
-                {
-                    TryStart(controller);
-                }
-
+                SyncCore();
                 if (OwnsFps)
-                    UpdateZoom(controller);
+                    UpdateZoom(PlayerMoveController.Instance);
             }
             catch (Exception exception)
             {
                 HandleException(exception);
             }
+        }
+
+        /// <summary>
+        /// 一人称を開く・閉じる・開き直すの判定だけを今すぐ行う。ホイールのズームは進めない。
+        /// ゲームがフレームの途中でカメラを作り直した直後に呼ぶと、その描画から一人称に戻せる。
+        /// </summary>
+        public void Sync()
+        {
+            try
+            {
+                SyncCore();
+            }
+            catch (Exception exception)
+            {
+                HandleException(exception);
+            }
+        }
+
+        private void SyncCore()
+        {
+            if (_camera != null && !OwnsFps)
+                Release();
+
+            var controller = PlayerMoveController.Instance;
+            var player = controller != null ? controller.maid : null;
+            var mainCamera = GameMain.MainCamera;
+            if (OwnsFps && FieldRule.ShouldStopOwned(
+                    active: IsActive(controller, player),
+                    samePlayer: player == _maid,
+                    isFpsMode: controller != null &&
+                               controller.GetCurrentCameraMode() == PlayerMoveController.CameraMode.FPS,
+                    orbitStopped: mainCamera != null && mainCamera.cameraType == CameraMain.CameraType.Free))
+                Stop();
+
+            // 閉じた次のフレームまで開き直しを待つ案は採らない。その間の描画に、ゲームが作り直した TPS カメラや原点を向いたカメラが映る
+            if (!OwnsFps && IsActive(controller, player))
+                TryStart(controller);
+        }
+
+        private bool IsActive(PlayerMoveController controller, Maid player)
+        {
+            var owns = OwnsFps;
+            return FieldRule.ShouldBeActive(
+                fieldEnabled: _settings.FieldEnabled.Value,
+                hasPlayer: player != null,
+                advRunning: IsAdvRunning(),
+                loading: IsLoading(),
+                photoMode: TargetFinder.IsPhotoModeActive(),
+                otherFpsActive: IsOtherFpsActive(owns),
+                gameUiOpen: IsGameUiOpen(),
+                ownsFps: owns,
+                isFieldCameraMode: controller != null && controller.IsFieldCameraMode);
         }
 
         /// <summary>プラグインが開いた一人称なら終了してゲームのカメラに戻す。開いていなければ何もしない。</summary>

@@ -25,6 +25,16 @@ public class FieldRuleTests
                                                            photo, otherFps, gameUiOpen, ownsFps, isFieldCameraMode));
 
     [Theory]
+    //          active samePl fpsMode orbitStopped expected
+    [InlineData(true,  true,  true,   true,        false)] // 一人称のまま続ける
+    [InlineData(false, true,  true,   true,        true)]  // 一人称にしておく場面でなくなった
+    [InlineData(true,  false, true,   true,        true)]  // 主人公が替わった
+    [InlineData(true,  true,  false,  true,        true)]  // 外からカメラモードを変えられた
+    [InlineData(true,  true,  true,   false,       true)]  // エレベーターの後などで軌道カメラが動き出した
+    public void ShouldStopOwned(bool active, bool samePlayer, bool isFpsMode, bool orbitStopped, bool expected)
+        => Assert.Equal(expected, FieldRule.ShouldStopOwned(active, samePlayer, isFpsMode, orbitStopped));
+
+    [Theory]
     //          input  blocked locked click  leftRot rightRot left   right
     [InlineData(false, false,  true,  false, true,   false,   false, false, false)] // メニューを開いている
     [InlineData(true,  true,   true,  false, true,   false,   false, false, false)] // ゲームが入力を止めている

@@ -19,6 +19,15 @@ public static class FieldRule
         return ownsFps || isFieldCameraMode;
     }
 
+    /// <summary>
+    /// プラグインが開いている一人称を閉じるべきかを返す。
+    /// orbitStopped はゲームの軌道カメラが止まっている（CameraMain.cameraType が Free）こと。
+    /// </summary>
+    public static bool ShouldStopOwned(bool active, bool samePlayer, bool isFpsMode, bool orbitStopped)
+    {
+        return !active || !samePlayer || !isFpsMode || !orbitStopped;
+    }
+
     /// <summary>このフレームでマウスによる見回しを受け付けるか。フィールドの TPS カメラと同じ操作にそろえる。</summary>
     public static bool CanLook(bool inputEnabled, bool manualInputBlocked, bool cursorLocked, bool clickToRotate,
                                bool leftClickToRotate, bool rightClickToRotate, bool leftHeld, bool rightHeld)
