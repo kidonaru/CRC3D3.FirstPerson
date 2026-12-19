@@ -136,10 +136,6 @@ namespace CRC3D3.FirstPerson
             return __exception;
         }
 
-        /// <summary>
-        /// FPSCamera.Update と同じ規則でカメラを頭の位置へ置く。描画の直前にも呼び、
-        /// LateUpdate で他のプラグインが変えた姿勢（キックボードの前傾など）に合わせる。
-        /// </summary>
         internal static void FollowHead(FieldFpsCamera camera)
         {
             var maid = camera.m_Maid;
