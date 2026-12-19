@@ -116,14 +116,7 @@ namespace CRC3D3.FirstPerson
         private static void Postfix(FieldFpsCamera __instance, ref State __state)
         {
             var transform = __instance.transform;
-            var maid = __instance.m_Maid;
-            if (!__instance.m_IsSetAngle && FieldFpsCamera.isFollowY &&
-                maid != null && maid.body0 != null && maid.body0.trsEyeL != null)
-            {
-                var position = transform.position;
-                position.y = maid.body0.trsEyeL.position.y;
-                transform.position = position;
-            }
+            FollowHead(__instance);
 
             if (!__state.Owned || __instance.m_IsSetAngle)
                 return;
@@ -141,6 +134,23 @@ namespace CRC3D3.FirstPerson
             if (__state.SavedInputBlocked.HasValue && GameMain.MainCamera != null)
                 GameMain.MainCamera.manualInputBlocked = __state.SavedInputBlocked.Value;
             return __exception;
+        }
+
+        /// <summary>
+        /// FPSCamera.Update と同じ規則でカメラを頭の位置へ置く。描画の直前にも呼び、
+        /// LateUpdate で他のプラグインが変えた姿勢（キックボードの前傾など）に合わせる。
+        /// </summary>
+        internal static void FollowHead(FieldFpsCamera camera)
+        {
+            var maid = camera.m_Maid;
+            if (camera.m_IsSetAngle || maid == null || maid.body0 == null ||
+                maid.body0.trsHead == null || maid.body0.trsEyeL == null)
+                return;
+            var head = maid.body0.trsHead.position;
+            var y = FieldFpsCamera.isFollowY
+                ? maid.body0.trsEyeL.position.y
+                : maid.transform.position.y + camera.m_MaidEyePosY;
+            camera.transform.position = new Vector3(head.x, y, head.z);
         }
 
         private static bool IsOwnedByPlugin(FieldFpsCamera instance)

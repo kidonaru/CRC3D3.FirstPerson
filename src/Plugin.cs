@@ -368,6 +368,9 @@ namespace CRC3D3.FirstPerson
 
         private static void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
         {
+            var fieldCamera = CrcMove.FPSCamera.Instance;
+            if (fieldCamera != null && GameMain.MainCamera != null && camera == GameMain.MainCamera.camera)
+                FpsCameraUpdatePatch.FollowHead(fieldCamera);
             if (Controller != null)
                 Controller.OnBeginCameraRendering(camera);
         }
